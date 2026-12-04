@@ -1435,5 +1435,10 @@ html.phone .ring-stage { height: 340px; }
 
 /* ===== First screen: recorded backup of the 3D opening (js/figure3d.js plays it when the live 3D can't) ===== */
 .stage3d .s3-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; pointer-events: none; background: #05070d; }
-.stage3d.video-mode #figure, .stage3d.video-mode .glass-scene, .stage3d.video-mode .s3-glassname, .stage3d.video-mode .s3-drag { display: none !important; }
+.stage3d.video-mode #figure, .stage3d.video-mode .s3-glassname, .stage3d.video-mode .s3-drag { display: none !important; }
+/* the live glass scene renders unseen under the video, then takes over when the video ends */
+.stage3d.video-mode .glass-scene { pointer-events: none; }
+.stage3d.live-glass #figure, .stage3d.live-glass .s3-glassname { display: none !important; }
+.stage3d.live-glass .glass-scene { opacity: 1; pointer-events: auto; transition: opacity .5s ease; }
+.stage3d.live-glass .s3-video { opacity: 0; transition: opacity .5s ease; }
 .stage3d.video-mode { cursor: default; }
