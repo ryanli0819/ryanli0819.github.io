@@ -37,8 +37,8 @@ window.SITE = {
       { code: "FS", title: "Flight-simulator data", tag: "Research & data work · ongoing",
         text: "I clean and organize data from Purdue's flight simulators. A Bay Area company uses it to train an AI that helps student pilots learn to fly.",
         link: { label: "See the project", url: "#p-aviation" } },
-      { code: "DS", title: "Where I'm headed", tag: "Data science",
-        text: "Data science, with a focus on exploratory data analysis. I want to work on data that helps a business decide what to do next.",
+      { code: "CS", title: "Where I'm headed", tag: "Computer science",
+        text: "CS.",
         link: null }
     ],
     pipeline: [
@@ -67,12 +67,12 @@ window.SITE = {
     resume: "assets/resume/Ryan_Li_Resume.pdf",
     photo: "assets/img/ryan-aix.jpg",
     bio: [
-      "I'm a curious Purdue student trying to find my way into data science. In high school I co-wrote an IEEE paper on using a large language model to read live-stream chat, and built a computer vision model for hockey film that won a Distinction Award at IEYI China.",
+      "I'm a curious Purdue student trying to find my way into computer science. In high school I co-wrote an IEEE paper on using a large language model to read live-stream chat, and built a computer vision model for hockey film that won a Distinction Award at IEYI China.",
       "Outside of school I surf, play hockey and ultimate frisbee, make art, and sing."
     ],
     missing: [
       "A headshot or photo for this section (drop it in assets/img/ and set person.photo)",
-      "A few sentences in your own voice: what draws you to data science, and what a visitor should know about you in five seconds"
+      "A few sentences in your own voice: what draws you to computer science, and what a visitor should know about you in five seconds"
     ]
   },
 
