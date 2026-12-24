@@ -1,0 +1,136 @@
+<!doctype html>
+<!-- The small drawn loops in assets/book/ (asabc, aviation, ventrix, drowning, rink), in the book's colors.
+     draw(id, t) paints one frame, t from 0 to 1. Open this page with #asabc, #rink ... to watch one.
+     To export: step t, save the canvas as numbered pictures, and turn them into a silent mp4. -->
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>Book loops</title>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap" rel="stylesheet">
+<style>body { margin: 20px; background: #f7efe6; } canvas { width: 560px; display: block; }</style>
+</head>
+<body>
+<canvas id="c" width="1120" height="630"></canvas>
+<script>
+const K = { ink: "#24220f", ink2: "#5f583e", olive: "#474329", deep: "#37341f", pink: "#fc6c85", sand: "#f0e5db", paper: "#f7efe6", tan: "#eadbcb", rule: "#cdb9a3", gold: "#f6d27a", cream: "#fff4dc", ice: "#fffaf4", pool: "#b9d8d8" };
+const LOOPS = { asabc: { h: 630, sec: 7.2 }, aviation: { h: 630, sec: 7 }, ventrix: { h: 630, sec: 8 }, drowning: { h: 630, sec: 7 }, rink: { h: 560, sec: 11 } };
+const W = 1120, cv = document.getElementById("c"), TAU = Math.PI * 2;
+let x = cv.getContext("2d"), H = 630;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, smooth = (t) => { t = clamp(t); return t * t * (3 - 2 * t); }, ramp = (t, a, b) => smooth((t - a) / (b - a));
+const rng = (s) => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+function box(a, b, w, h, r, fill, line, lw = 4) { x.beginPath(); x.roundRect(a, b, w, h, r); if (fill) { x.fillStyle = fill; x.fill(); } if (line) { x.strokeStyle = line; x.lineWidth = lw; x.stroke(); } }
+function say(s, a, b, size, color, o = {}) { x.font = `${o.italic ? "italic " : ""}${o.w || 700} ${size}px ${o.hand ? '"Gochi Hand"' : "Literata"}`; x.fillStyle = color; x.textAlign = o.align || "left"; x.textBaseline = o.base || "alphabetic"; x.fillText(s, a, b); return x.measureText(s).width; }
+function dot(a, b, r, fill, line, lw = 4) { x.beginPath(); x.arc(a, b, r, 0, TAU); if (fill) { x.fillStyle = fill; x.fill(); } if (line) { x.strokeStyle = line; x.lineWidth = lw; x.stroke(); } }
+function line(pts, color, lw, dash) { x.beginPath(); let up = true; pts.forEach((q) => { if (!q) { up = true; return; } up ? x.moveTo(q[0], q[1]) : x.lineTo(q[0], q[1]); up = false; }); x.strokeStyle = color; x.lineWidth = lw; x.lineJoin = x.lineCap = "round"; if (dash) x.setLineDash(dash); x.stroke(); x.setLineDash([]); }
+
+const DRAW = {
+  /* chat scrolls across a live stream; the LLM lets the good messages through and drops the negative ones */
+  asabc(t) {
+    x.fillStyle = K.olive; x.fillRect(0, 0, W, H);
+    const g = x.createRadialGradient(700, 300, 40, 700, 300, 640); g.addColorStop(0, "rgba(255,240,205,.13)"); g.addColorStop(1, "rgba(255,240,205,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const L = 440, D = W + 620, msgs = [["well played", 1], ["so boring", 0], ["666", 1], ["GG", 1], ["This is stupid", 0], ["Nice try!", 1], ["WP", 1], ["🤡🤡🤡", 0], ["2333", 1], ["Nice try! 👏", 1]];
+    x.fillStyle = "rgba(20,18,6,.28)"; x.fillRect(0, 0, L, H);
+    let hit = 0;
+    msgs.forEach(([m, good], i) => {
+      const lane = i % 5, off = ([0, .31, .12, .4, .22][lane] + Math.floor(i / 5) * .5) % 1, ph = (t + off) % 1, a = W + 40 - ph * D, b = 176 + lane * 84;
+      x.font = '700 52px Literata'; const w = x.measureText(m).width;
+      x.save(); x.beginPath(); x.rect(L, 0, W, H); x.clip(); say(m, a, b, 52, K.cream); x.restore();
+      if (a < L) {
+        x.save(); x.beginPath(); x.rect(0, 0, L, H); x.clip();
+        if (good) say(m, a, b, 52, K.cream);
+        else { const gone = clamp((L - a) / (w + 150)); x.globalAlpha = 1 - gone * gone; say(m, a, b, 52, K.pink); x.fillStyle = K.pink; x.fillRect(a, b - 20, Math.min(w, L - a), 7); if (a + w > L) hit = Math.max(hit, 1); }
+        x.restore();
+      }
+    });
+    x.shadowColor = K.pink; x.shadowBlur = 14 + hit * 26; x.fillStyle = K.pink; x.fillRect(L - 4, 84, 8, H - 84); x.shadowBlur = 0;
+    box(L - 82, 24, 164, 66, 33, K.pink); say("LLM", L, 71, 42, K.ink, { align: "center" });
+    say("what viewers see", 40, H - 28, 38, "rgba(255,244,220,.8)", { hand: 1, w: 400 }); say("raw chat", W - 40, H - 28, 38, "rgba(255,244,220,.8)", { hand: 1, w: 400, align: "right" });
+  },
+
+  /* a noisy altitude trace, the bad parts found, then the clean one */
+  aviation(t) {
+    x.fillStyle = K.tan; x.fillRect(0, 0, W, H);
+    const r = rng(7), N = 170, X = (i) => 70 + i / (N - 1) * 980, Y = (v) => 452 - v * 300;
+    const alt = (u) => u < .25 ? Math.sin(u / .25 * Math.PI / 2) : u < .7 ? 1 + Math.sin(u * 40) * .012 : Math.cos((u - .7) / .3 * Math.PI / 2), bad = [42, 84, 133], gaps = [[60, 72], [109, 118]];
+    line([[70, 480], [1050, 480]], K.rule, 4); say("altitude", 70, 74, 32, K.ink2, { italic: 1, w: 400 }); say("time", 1050, 520, 32, K.ink2, { italic: 1, w: 400, align: "right" });
+    const raw = []; for (let i = 0; i < N; i++) { let v = alt(i / (N - 1)) + (r() - .5) * .13; if (bad.includes(i)) v += i % 2 ? .34 : -.42; raw.push(gaps.some(([a, b]) => i > a && i < b) ? null : [X(i), Y(v)]); }
+    const drawn = Math.ceil(N * ramp(t, 0, .26)), out = ramp(t, .5, .62);
+    const mark = ramp(t, .28, .36) * (1 - ramp(t, .62, .72));
+    if (mark > 0) { x.globalAlpha = mark * .28; gaps.forEach(([a, b]) => { x.fillStyle = K.pink; x.fillRect(X(a), 110, X(b) - X(a), 366); }); x.globalAlpha = 1; }
+    x.globalAlpha = 1 - out * .72; line(raw.slice(0, drawn), "#857b5c", 4); x.globalAlpha = 1;
+    if (mark > 0) { x.globalAlpha = mark; bad.forEach((i, n) => { const q = raw[i], s = ramp(t, .28 + n * .04, .36 + n * .04); dot(q[0], q[1], 34 + (1 - s) * 40, null, K.pink, 8); }); x.globalAlpha = 1; }
+    const p = ramp(t, .5, .84); if (p > 0) {
+      const n = p * (N - 1), pts = []; for (let i = 0; i <= n; i++) pts.push([X(i), Y(alt(i / (N - 1)))]); pts.push([X(n), Y(alt(n / (N - 1)))]); line(pts, K.olive, 11);
+      const e = Math.max(.001, n / (N - 1)), sl = Math.atan2(Y(alt(Math.min(1, e + .004))) - Y(alt(e - .004)), X((e + .004) * (N - 1)) - X((e - .004) * (N - 1)));
+      x.save(); x.translate(X(n), Y(alt(n / (N - 1)))); x.rotate(sl); x.scale(1.5, 1.5); x.fillStyle = K.pink; x.strokeStyle = K.ink; x.lineWidth = 3; x.lineJoin = "round";
+      x.beginPath(); x.moveTo(34, 0); x.quadraticCurveTo(30, -8, 14, -8); x.lineTo(-2, -8); x.lineTo(-16, -30); x.lineTo(-25, -30); x.lineTo(-17, -8); x.lineTo(-31, -8); x.lineTo(-39, -18); x.lineTo(-46, -18); x.lineTo(-41, 0); x.lineTo(-46, 18); x.lineTo(-39, 18); x.lineTo(-31, 8); x.lineTo(-17, 8); x.lineTo(-25, 30); x.lineTo(-16, 30); x.lineTo(-2, 8); x.lineTo(14, 8); x.quadraticCurveTo(30, 8, 34, 0); x.closePath(); x.fill(); x.stroke(); x.restore();
+    }
+    [["Raw simulator export", -1, .27], ["Find the spikes and the gaps", .27, .5], ["Clean data, ready to train on", .5, 9]].forEach(([s, a, b]) => { x.globalAlpha = ramp(t, a, a + .05) * (1 - ramp(t, b - .03, b)); if (x.globalAlpha > 0) say(s, 560, 588, 46, K.olive, { align: "center" }); }); x.globalAlpha = 1;
+  },
+
+  /* units in each storage bay, week by week; one bay's count doesn't match the books */
+  ventrix(t) {
+    x.fillStyle = K.tan; x.fillRect(0, 0, W, H);
+    const wk = clamp(t / .95) * 9.999, w0 = Math.floor(wk), f = ramp(wk - w0, .55, 1), cw = 128, ch = 88, gx = 12, ox = 86, oy = 96;
+    const stock = (c, r, w) => { const k = rng(c * 31 + r * 7 + 5)(), cx = 1.4 + w * .45, cy = .4 + w * .3; return Math.round((18 + 74 * Math.exp(-((c - cx) ** 2 / 9 + (r - cy) ** 2 / 3.4))) * (.84 + k * .32)); };
+    const heat = (v) => { const s = [[255, 250, 244], [246, 210, 122], [252, 108, 133]], u = clamp((v - 16) / 74) * 2, i = Math.min(1, Math.floor(u)), q = u - i; return `rgb(${s[i].map((a, n) => Math.round(mix(a, s[i + 1][n], q))).join()})`; };
+    say(`Week ${w0 + 1} of 10`, ox, 62, 46, K.olive); say("units in each bay", W - 40, 62, 34, K.ink2, { italic: 1, w: 400, align: "right" });
+    for (let r = 0; r < 4; r++) { say("ABCD"[r], 44, oy + r * (ch + gx) + ch / 2 + 14, 38, K.ink2, { align: "center" }); for (let c = 0; c < 7; c++) {
+      const v = mix(stock(c, r, w0), stock(c, r, Math.min(9, w0 + 1)), f), a = ox + c * (cw + gx), b = oy + r * (ch + gx); box(a, b, cw, ch, 8, heat(v)); say(String(Math.round(v)), a + cw / 2, b + ch / 2 + 15, 42, K.ink, { align: "center" }); } }
+    for (let i = 0; i < 4; i++) box(ox + 70 + i * 236, 508, 164, 16, 3, K.olive); say("loading docks", ox + 484, 568, 34, K.ink2, { italic: 1, w: 400, align: "center" });
+    const m = ramp(t, .46, .52) * (1 - ramp(t, .82, .88)); if (m > 0) { const a = ox + 4 * (cw + gx), b = oy + 2 * (ch + gx), s = 1 + (1 - m) * .3; x.globalAlpha = m; x.save(); x.translate(a + cw / 2, b + ch / 2); x.scale(s, s); box(-cw / 2 - 5, -ch / 2 - 5, cw + 10, ch + 10, 11, null, K.ink, 8); x.restore(); box(a - 126, b - 86, 380, 66, 10, K.ink); say("12 fewer than listed", a + 64, b - 40, 34, K.cream, { align: "center" }); x.globalAlpha = 1; }
+  },
+
+  /* a camera over a pool: one swimmer stops, the lifeguard is told */
+  drowning(t) {
+    x.fillStyle = K.tan; x.fillRect(0, 0, W, H); const px = 40, py = 96, pw = 1040, ph = 440, lh = ph / 5;
+    box(px, py, pw, ph, 22, K.pool, K.ice, 14); x.save(); x.beginPath(); x.roundRect(px, py, pw, ph, 18); x.clip();
+    for (let i = 0; i < 26; i++) { const k = rng(i + 40), a = px + k() * pw, b = py + k() * ph, s = Math.sin(TAU * (t * 2 + k())); line([[a - 26, b + s * 3], [a, b - 5 + s * 3], [a + 26, b + s * 3]], "rgba(255,255,255,.55)", 4); }
+    for (let i = 1; i < 5; i++) for (let a = px + 6; a < px + pw; a += 34) box(a, py + i * lh - 5, 24, 10, 5, (a / 34 | 0) % 2 ? K.pink : K.ice);
+    const stop = .3, still = ramp(t, stop - .1, stop);
+    for (let i = 0; i < 5; i++) {
+      const me = i === 2, ph0 = i * .23 + .06, go = (u) => 560 + Math.sin(TAU * (u + ph0)) * 330, u = me ? Math.min(t, stop) : t, a = go(u) + (me ? still * Math.sin(t * 9) * 5 : 0), b = py + lh * (i + .5), dir = Math.cos(TAU * (u + ph0)) >= 0 ? 1 : -1, sw = me ? 1 - still : 1, st = TAU * u * 9;
+      x.save(); x.translate(a, b); x.scale(dir, 1); if (me) x.rotate(still * .5);
+      if (sw > .05) line([[-86, 0], [-54, Math.sin(st * 2) * 5]], `rgba(255,255,255,${.7 * sw})`, 12);
+      for (const s of [1, -1]) { const an = me && still > .5 ? s * 1.9 : st + (s > 0 ? 0 : Math.PI), rx = Math.cos(an) * 34; line([[8, s * 11], [16 + rx * .6, s * (15 + Math.abs(Math.sin(an)) * 10)], [16 + rx, s * 13]], "#d79a70", 9); }
+      x.fillStyle = K.deep; x.beginPath(); x.ellipse(-12, 0, 38, 13, 0, 0, TAU); x.fill(); dot(30, 0, 14, me ? K.pink : K.gold, K.deep, 3); x.restore();
+      const alarm = me ? ramp(t, .42, .48) : 0, z = 33 + alarm * 6, zz = 62 + alarm * 4, col = alarm > .5 ? K.pink : K.deep, c = 18; x.strokeStyle = col; x.lineWidth = 6 + alarm * 4; x.lineCap = "round"; x.lineJoin = "round";
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([p, q]) => { x.beginPath(); x.moveTo(a + p * zz, b + q * (z - c)); x.lineTo(a + p * zz, b + q * z); x.lineTo(a + p * (zz - c), b + q * z); x.stroke(); });
+      if (alarm > 0) for (let n = 0; n < 2; n++) { const q = ((t * 4 + n * .5) % 1); x.globalAlpha = (1 - q) * alarm * .8; dot(a, b, 60 + q * 90, null, K.pink, 8); x.globalAlpha = 1; }
+    }
+    x.restore();
+    [["The camera follows every swimmer", -1, .32], ["One stops moving", .32, .55], ["The lifeguard gets an alert", .55, 9]].forEach(([s, a, b]) => { x.globalAlpha = ramp(t, a, a + .05) * (1 - ramp(t, b - .03, b)); if (x.globalAlpha > 0) say(s, 560, 66, 46, K.olive, { align: "center" }); }); x.globalAlpha = 1;
+    x.save(); x.globalAlpha = ramp(t, .55, .6); if (x.globalAlpha > 0) { x.translate(560, 588); x.fillStyle = K.pink; box(-206, -34, 412, 62, 31, K.pink); say("Lane 3, no movement", 0, 11, 34, K.ink, { align: "center" }); } x.restore();
+  },
+
+  /* the rink from above, with the four things the program tells apart */
+  rink(t) {
+    x.fillStyle = K.tan; x.fillRect(0, 0, W, H); const rx = 40, ry = 26, rw = 1040, rh = 442, cy = ry + rh / 2, cx = rx + rw / 2, ft = rw / 200;
+    box(rx, ry, rw, rh, 28 * ft, K.ice); x.save(); x.beginPath(); x.roundRect(rx, ry, rw, rh, 28 * ft); x.clip();
+    const v = (a, c, w) => { x.fillStyle = c; x.fillRect(a - w / 2, ry, w, rh); }, soft = "rgba(252,108,133,.42)", softO = "rgba(71,67,41,.3)";
+    v(rx + 11 * ft, soft, 4); v(rx + rw - 11 * ft, soft, 4); v(rx + 75 * ft, softO, 10); v(rx + rw - 75 * ft, softO, 10); v(cx, soft, 10); dot(cx, cy, 15 * ft, null, softO, 4);
+    for (const a of [31, 169]) for (const b of [-22, 22]) { dot(rx + a * ft, cy + b * ft, 15 * ft, null, soft, 4); dot(rx + a * ft, cy + b * ft, 6, soft); }
+    for (const s of [1, -1]) { const a = s > 0 ? rx + 11 * ft : rx + rw - 11 * ft; x.beginPath(); x.arc(a, cy, 6 * ft, s > 0 ? -Math.PI / 2 : Math.PI / 2, s > 0 ? Math.PI / 2 : Math.PI * 1.5); x.strokeStyle = softO; x.lineWidth = 4; x.stroke(); }
+    x.restore(); box(rx, ry, rw, rh, 28 * ft, null, K.olive, 8);
+    // everybody drifts up and down the ice with the play, each on their own small loop
+    const S = (n, p) => Math.sin(TAU * (n + p)), flow = (u) => 285 * S(u, 0);
+    const man = (hx, hy, a, b, p, k = 1) => (u) => [clamp(cx + hx + flow(u - .02 * p) * k + a * .62 * S(2 * u, p) + 6 * S(3 * u, p * 1.7), rx + 44, rx + rw - 44), clamp(cy + hy + b * S(u, p * 1.3 + .2) + b * .2 * S(3 * u, p), ry + 40, ry + rh - 40)];
+    const home = [man(70, -112, 46, 62, .1), man(105, 14, 60, 74, .45), man(60, 122, 50, 52, .8), man(-120, -70, 36, 58, .3, .8), man(-140, 88, 36, 54, .65, .8)], away = [man(0, -142, 52, 46, .55), man(12, 62, 56, 70, .2), man(150, -44, 44, 66, .9), man(205, 84, 30, 58, .35, .78), man(225, -92, 30, 54, .7, .78)], ref = man(-10, -10, 60, 130, .5, .7);
+    const carry = [1, 0, 3, 4, 2], seg = t * carry.length, i0 = Math.floor(seg) % 5, q = ramp(seg % 1, .55, .95), puck = (u) => { const s = ((u % 1) + 1) % 1 * 5, i = Math.floor(s) % 5, e = smooth((s % 1 - .6) / .32), A = home[carry[i]](u), B = home[carry[(i + 1) % 5]](u); return [mix(A[0] + 20, B[0] + 20, e), mix(A[1] + 12, B[1] + 12, e)]; };
+    const trail = (f, c, w, n = 22, d = .0058) => { for (let i = n; i > 0; i--) { const a = f(t - i * d), b = f(t - (i - 1) * d); x.globalAlpha = (1 - i / n) * .5; x.beginPath(); x.lineCap = "butt"; x.moveTo(...a); x.lineTo(...b); x.strokeStyle = c; x.lineWidth = w; x.stroke(); } x.globalAlpha = 1; };
+    home.forEach(f => trail(f, K.pink, 7)); away.forEach(f => trail(f, K.olive, 7)); trail(ref, "#d9a92f", 7); trail(puck, K.ink, 5, 16, .003);
+    away.forEach(f => { const a = f(t); dot(...a, 19, K.olive, K.ice, 4); }); home.forEach(f => { const a = f(t); dot(...a, 19, K.pink, K.ice, 4); }); { const a = ref(t); dot(...a, 17, K.gold, K.ink, 4); } { const a = puck(t); dot(...a, 10, K.ink, K.ice, 3); }
+    { const f = home[1], a = f(t - .008), b = f(t + .008), v = Math.hypot(b[0] - a[0], b[1] - a[1]) / (.016 * LOOPS.rink.sec) / (rw / 60.96), [px, py] = f(t), up = py > ry + 104, y0 = up ? py - 82 : py + 32, x0 = clamp(px - 105, rx + 24, rx + rw - 234); box(x0, y0, 210, 50, 10, K.ink); say("#19", x0 + 16, y0 + 36, 32, K.pink); say(v.toFixed(1) + " m/s", x0 + 194, y0 + 36, 32, K.cream, { align: "right" }); }
+    let a = 78; [["home", K.pink, K.ice], ["away", K.olive, K.ice], ["referee", K.gold, K.ink], ["puck", K.ink, K.ice]].forEach(([s, c, l]) => { dot(a, 516, 15, c, l, 4); a += 30 + say(s, a + 30, 529, 40, K.ink) + 76; });
+  }
+};
+// loops that tell a little story end by fading back into their first frame
+const back = { aviation: .93, ventrix: .95, drowning: .94 }, off = document.createElement("canvas");
+function draw(id, t) {
+  H = LOOPS[id].h; if (cv.height !== H) cv.height = H; x = cv.getContext("2d"); DRAW[id](t); const b = back[id];
+  if (b && t > b) { off.width = W; off.height = H; const main = x; x = off.getContext("2d"); DRAW[id](0); x = main; x.globalAlpha = smooth((t - b) / (1 - b)); x.drawImage(off, 0, 0); x.globalAlpha = 1; }
+}
+const ready = Promise.all(['700 40px Literata', 'italic 400 40px Literata', '400 40px "Gochi Hand"'].map(f => document.fonts.load(f)));
+const watch = location.hash.slice(1); if (LOOPS[watch]) ready.then(() => (function f() { draw(watch, performance.now() / 1000 / LOOPS[watch].sec % 1); requestAnimationFrame(f); })());
+</script>
+</body>
+</html>

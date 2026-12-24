@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ryan Li</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Ryan Li: data analytics student at Purdue. Projects in computer vision, LLM research and data work, plus hockey, surfing, art and music.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Big+Shoulders+Display:wght@800;900&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    /* Device check before the page draws: tags <html> with "phone", "tablet" or "computer" so each gets its own layout (css/style.css, end). */
+    (function () {
+      var d = document.documentElement;
+      function pick() {
+        var touch = matchMedia("(pointer: coarse)").matches || /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        var short = Math.min(screen.width, screen.height), w = innerWidth;
+        var kind = (w < 640 || (touch && short < 600)) ? "phone" : (w < 1024 || (touch && short < 1100)) ? "tablet" : "computer";
+        d.classList.remove("phone", "tablet", "computer"); d.classList.add(kind); d.classList.toggle("touch", touch);
+      }
+      pick(); addEventListener("resize", pick);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏒</text></svg>">
+</head>
+<body class="page-work">
+  <a class="skip" href="#intro">Skip to content</a>
+
+  <header class="nav nav-float" id="top">
+    <a class="brand" href="#top" aria-label="Ryan Li, home"><span class="brand-dot"></span>ryan.li</a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li class="nl-group">Work</li>
+        <li><a href="#purdue">Purdue</a></li>
+        <li><a href="#intro">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+        <li class="nl-group">Fun</li>
+        <li><a href="#life">Life</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="side-switch" id="sideSwitch" href="#fun-side">Fun side ↓</a>
+      <a class="icon-btn gh-btn" href="https://github.com/ryanli0819" target="_blank" rel="noopener" aria-label="Ryan's GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">◐</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ FIRST LOOK: 3D figure + name ============ -->
+    <section class="stage3d-wrap" id="stage3d" aria-label="Ryan Li. A 3D scene of a hockey puck smashing through rink glass toward you; drag to look around the puck.">
+      <div class="stage3d as-designed" id="stagePin">
+        <div class="s3-photo" aria-hidden="true"></div>
+        <div class="s3-bg" aria-hidden="true"><canvas id="playerCanvas" class="s3-player"></canvas></div>
+        <div class="s3-glass" aria-hidden="true"></div>
+        <div class="s3-flash" aria-hidden="true"></div>
+        <div class="s3-hello">
+          <h1 class="h-name" aria-label="Ryan Li"><span class="hn-first" aria-hidden="true">Ryan</span><span class="hn-side" aria-hidden="true"><span class="hn-last">Li</span><span class="hn-num">#19</span></span></h1>
+          <p class="h-sub">Data Analytics @ Purdue</p>
+        </div>
+        <div class="s3-drag" aria-hidden="true"><span class="s3-drag-ic">⟲</span> <span class="on-mouse">Drag to rotate</span><span class="on-touch">Use 2 fingers to slide sideways</span></div>
+        <div class="s3-scroll" aria-hidden="true">Scroll down to continue <span class="s3-scroll-ic">↓</span></div>
+        <canvas id="figure" aria-hidden="true"></canvas>
+      </div>
+    </section>
+
+  <div class="side side-work" id="work-side">
+    <!-- ============ INTRO + ABOUT (shows after the first scroll) ============ -->
+    <section id="intro" class="intro section">
+      <figure class="intro-photo reveal">
+        <img src="assets/img/ryan-smile.jpg" alt="Ryan Li smiling, at work in a boba shop" loading="lazy">
+        <figcaption>Here's a lil something about me</figcaption>
+      </figure>
+      <div class="intro-text reveal">
+        <h2 class="intro-name">I'm Ryan Li</h2>
+        <p class="intro-lead">
+          A curious Purdue student trying to find my way into <mark>computer science</mark>.
+        </p>
+        <p class="intro-p">
+          I like digging into messy data and figuring out what it says. Outside of class I surf, play hockey and
+          ultimate, make art, and sing.
+        </p>
+        <dl class="facts" id="facts"></dl>
+        <div class="hero-cta">
+          <a class="btn primary" href="#projects">See my work →</a>
+          <a class="btn ghost" href="assets/resume/Ryan_Li_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+          <a class="btn ghost" href="#fun-side">The fun side ↓</a>
+        </div>
+      </div>
+      <aside class="skills intro-skills reveal" id="skills" aria-label="Skills"></aside>
+    </section>
+
+    <!-- ============ PURDUE · DATA ANALYTICS ============ -->
+    <section id="purdue" class="section purdue">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h2>Purdue · Data analytics</h2>
+        <p class="section-sub">What I'm studying and what I'm working on right now.</p>
+      </div>
+      <div class="pu-top">
+        <div class="pu-degree">
+          <p class="pu-label">Degree</p>
+          <h3 id="puDegree"></h3>
+          <dl class="pu-spec" id="puSpec"></dl>
+        </div>
+        <blockquote class="pu-why" id="puWhy"></blockquote>
+      </div>
+      <div class="pu-tracks" id="puTracks"></div>
+      <div class="sub-head"><h3>How my projects fit together</h3><p>Each one covers a different part of working with data.</p></div>
+      <ol class="pu-pipe" id="puPipe"></ol>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="section">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2>Projects</h2>
+        <p class="section-sub">High school through college. Play with the visuals, hit <b>▶ Demo &amp; details</b> for the video and full story, and find the code on <a href="https://github.com/ryanli0819" target="_blank" rel="noopener">my GitHub</a>.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter projects" id="filters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="research">Research</button>
+        <button class="chip" data-filter="ml">Machine learning</button>
+        <button class="chip" data-filter="cv">Computer vision</button>
+        <button class="chip" data-filter="data">Data work</button>
+        <span class="filter-sep" aria-hidden="true"></span>
+        <button class="chip" data-filter="hs">High school</button>
+        <button class="chip" data-filter="college">College</button>
+      </div>
+      <div class="projects" id="projectList"></div>
+    </section>
+
+    <!-- ============ TIMELINE ============ -->
+    <section id="timeline" class="section">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <h2>The road so far</h2>
+        <p class="section-sub">From Grade 9 to Purdue, beach to beach. Scroll and ride along with the surfer.</p>
+      </div>
+      <div class="legend">
+        <span>🛠️ built</span><span>📚 learned</span><span>🏒 played</span><span>💼 worked</span>
+        <span class="legend-vine">⇆ lanes show what ran for years</span>
+      </div>
+      <div class="road" id="road" role="list" aria-label="My path from Grade 9 to Purdue, drawn as a road trip"></div>
+    </section>
+
+  </div>
+
+  <!-- ============ THE DIVIDE: the page breaks into pixels and rebuilds as the fun side ============ -->
+  <section class="pixel-divide" id="fun-side" aria-label="End of the work side. The fun side starts here.">
+    <div class="px-pin">
+      <canvas id="pixelCanvas" aria-hidden="true"></canvas>
+      <div class="px-cap" id="pixelCap"><h2>The other side.</h2><p>Keep scrolling ↓</p></div>
+    </div>
+  </section>
+
+  <div class="side side-fun">
+    <!-- ============ HERO ============ -->
+    <section class="hero-stage" id="heroStage">
+      <div class="hero-media" aria-hidden="true">
+        <video id="heroVideo" data-src="assets/life/video/surf-hero.mp4" data-autoplay muted loop playsinline preload="none"></video>
+        <div class="hero-shade"></div>
+        <span class="hero-media-tag">🏄 me, surfing in Seoul</span>
+      </div>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">The other side of</p>
+        <h1 class="split-in" aria-label="Ryan Li"><span aria-hidden="true">Ryan Li</span><span class="cursor" aria-hidden="true">_</span></h1>
+        <p class="tagline">
+          <span class="wave" aria-hidden="true">👋</span> The part of me no one else gets to see. Surfing, hockey, frisbee,
+          way too much food, a lamb or two, and the people I do it all with.
+        </p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#life">Dive in ↓</a>
+          <a class="btn ghost" href="#projects">Back to work ↑</a>
+        </div>
+      </div>
+
+      <div class="rink-wrap fun-only">
+        <canvas id="rink" aria-label="Mini hockey game: flick the puck into a net to jump to a section" role="img"></canvas>
+        <div class="rink-hud">
+          <span>Drag &amp; flick the puck 🏒</span>
+          <span class="score">Goals: <b id="goals">0</b></span>
+        </div>
+        <div class="rink-goal" id="goalFlash" aria-hidden="true">GOAL!</div>
+        <div class="rink-keys">
+          <button class="chip" data-shoot="left">← shoot for life in frames</button>
+          <button class="chip" data-shoot="right">shoot for the work side →</button>
+        </div>
+      </div>
+    </section>
+    </section>
+
+    <!-- ============ LIFE IN FRAMES ============ -->
+    <section id="life" class="life" aria-labelledby="lifeTitle">
+      <div class="section section-head-only">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <h2 id="lifeTitle">Life in frames</h2>
+          <p class="section-sub">Sports I play, hockey, and places I've been.</p>
+        </div>
+      </div>
+
+      <div class="section reel2" id="reel">
+        <div class="sub-head"><h3>Highlight reel</h3><p>One sport after another. Tap a symbol to jump.</p></div>
+        <div class="rl-stage" id="rlStage">
+          <video id="rlVideo" muted playsinline preload="none"></video>
+          <div class="rl-card" id="rlCard" aria-live="polite"><span class="rl-icon" id="rlIcon"></span><b id="rlName"></b><span class="rl-count" id="rlCount"></span></div>
+          <div class="rl-tag" id="rlTag"></div>
+          <button class="rl-sound" id="rlSound" type="button" aria-pressed="false">🔇 Sound off</button>
+        </div>
+        <div class="rl-sports" id="rlSports" role="tablist" aria-label="Sports"></div>
+      </div>
+
+      <div class="section">
+        <div class="sub-head"><h3>🏒 Lexington #19</h3><p><span class="on-mouse">Hover to open a slice. Click for the full gallery.</span><span class="on-touch">Swipe through the photos. Tap one for the full gallery.</span></p></div>
+        <div class="acc-wrap"><span class="acc-19" aria-hidden="true">19</span><div class="accordion" id="hockeyAcc"></div></div>
+      </div>
+
+      <div class="section ring-section">
+        <div class="sub-head"><h3>🌏 Around the world</h3><p><span class="on-mouse">Drag to spin. Click a photo to open it.</span><span class="on-touch">Swipe to spin. Tap a photo to open it.</span></p></div>
+        <div class="ring-stage" id="ringStage">
+          <div class="ring" id="ring"></div>
+          <div class="ring-floor" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Cut on 2026-11-15 to keep the fun side to 3 parts. Restore from git history (food trail, art portfolio, people marquee). -->
+    </section>
+
+
+  </div>
+
+  <div class="side side-work side-end">
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section contact">
+      <h2>Let's talk.</h2>
+      <p>Open to research, internships and anything involving data. </p>
+      <div class="contact-row">
+        <button class="btn primary" id="copyEmail">ryanli08199@gmail.com <span class="copy-hint">copy</span></button>
+        <a class="btn ghost" href="mailto:ryanli08199@gmail.com">Email me</a>
+        <a class="btn ghost" href="assets/resume/Ryan_Li_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+        <a class="btn ghost" href="https://github.com/ryanli0819" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+  </div>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Ryan Li · West Lafayette, IN</span>
+    <span id="visitorCount" hidden></span>
+    <span class="egg-hint">psst, try typing <kbd>goal</kbd></span>
+  </footer>
+
+  <!-- Lightbox (art + fun photos) -->
+  <dialog class="lightbox" id="lightbox">
+    <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+    <button class="lb-nav prev" id="lbPrev" aria-label="Previous photo">‹</button>
+    <figure>
+      <img id="lbImg" alt="">
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+    <button class="lb-nav next" id="lbNext" aria-label="Next photo">›</button>
+  </dialog>
+
+  <!-- Project details modal -->
+  <dialog class="pm" id="projModal" aria-labelledby="pmTitle">
+    <button class="pm-close" id="pmClose" aria-label="Close">✕</button>
+    <div id="pmBody"></div>
+  </dialog>
+
+  <!-- Video player -->
+  <dialog class="vbox" id="vbox">
+    <button class="lb-close" id="vbClose" aria-label="Close">✕</button>
+    <video id="vbVideo" controls playsinline></video>
+    <p id="vbCap"></p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="js/data.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/viz.js"></script>
+  <script src="js/rink.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/life.js"></script>
+  <script src="js/pixel.js"></script>
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+  <script>if (!window.HERO_AS_DESIGNED) { const s = document.createElement("script"); s.src = "js/player2d.js"; document.body.appendChild(s); }</script>
+  <script type="module" src="js/figure3d.js"></script>
+</body>
+</html>

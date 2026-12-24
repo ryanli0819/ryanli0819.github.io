@@ -26,13 +26,19 @@ Once built, this should end up somewhere genuinely public and ownable by Ryan �
 
 ## The website (built)
 
-Plain HTML/CSS/JS — no build step. Files: `index.html`, `css/style.css`, `js/data.js`, `js/main.js`, `js/rink.js`, `js/viz.js`.
+Plain HTML/CSS/JS — no build step.
+
+- **The site is a book:** `index.html` (the room and the reader), `css/book.css`, `js/book.js` (camera, page turns, sidebar), and
+  `js/book-pages.js` (what each page says). Names, links, dates and photo lists come from `js/data.js`.
+- **The small moving pictures** are in `assets/book/`. The drawn ones are made by `tools/book-loops.html`.
+- **The earlier site** still works at `old.html` (`css/style.css`, `js/main.js`, `js/rink.js`, `js/viz.js`, `js/life.js`). Links to its
+  sections and projects, like `/#project-asabc`, open the matching chapter of the book.
 
 **Run it locally** (needed so the art and fun-photo JSON files can load):
 
     python3 -m http.server 5173     # then open http://localhost:5173
 
-**Edit content:** almost everything lives in `js/data.js` — projects, timeline, fun cards, bio, stats.
+**Edit content:** the book's pages are in `js/book-pages.js`; the rest lives in `js/data.js` — projects, timeline, fun cards, bio, stats.
 Each project's `missing` list renders as a dashed "📥 Info needed" box inside its *More info* dropdown;
 delete items as you fill them in. Set `SHOW_MISSING_INFO = false` to hide all of those boxes before going public.
 
@@ -46,5 +52,5 @@ open http://localhost:5174/tools/explainer.html, call `renderAll()`).
 Exclude the `Hockey CNN Yolov1 project info/` folder — it's ~250 MB and contains a third-party repo; the demo video
 is already copied to `assets/video/`.
 
-Fun bits: flick the puck into a net on the hero rink, the "30-sec view" toggle hides the playful sections for recruiters,
+Fun bits on the earlier site: flick the puck into a net on the hero rink, the "30-sec view" toggle hides the playful sections for recruiters,
 and typing `goal` anywhere triggers an easter egg.

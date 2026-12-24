@@ -187,7 +187,7 @@ window.SITE = {
       ],
       metrics: [{ value: "HTML + JS", label: "the whole game, one page" }, { value: "Video → game", label: "film → pose data → serve" }],
       skills: ["JavaScript", "Python", "Pose detection", "SQL / SQLite", "Data cleaning"],
-      links: [{ label: "Play it", url: "https://ryanli0819.github.io/Tennis101/" }],
+      links: [{ label: "Play it", url: "https://imryanli.com/Tennis101/" }],
       missing: []
     },
     {
